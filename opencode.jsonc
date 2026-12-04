@@ -1,11 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // LLM-only Advent of Code: block every code-execution path and all internet access (no answer lookup). Reading, editing, and skills are unaffected.
+  // LLM-only Advent of Code, daily: no code execution, no answer lookup. Downloading the public puzzle page is allowed; web search is not. Reading, editing, and skills are unaffected.
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "deny" },
     { "action": "execute", "resource": "*", "effect": "deny" },
     { "action": "subagent", "resource": "*", "effect": "deny" },
     { "action": "websearch", "resource": "*", "effect": "deny" },
-    { "action": "webfetch", "resource": "*", "effect": "deny" }
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "webfetch", "resource": "https://adventofcode.com/2026/day/*", "effect": "allow" }
   ]
 }

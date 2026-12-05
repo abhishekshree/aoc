@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <rect width="960" height="360" rx="16" fill="#0f172a"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Why Part 2 Is Harder: Peak Detection vs. Tail Detection</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">1,990 lines ÷ 900 possible 3-digit IDs ≈ 2.21 mean occurrences per ID</text>
+
+  <!-- Axes -->
+  <line x1="70" y1="270" x2="900" y2="270" stroke="#64748b" stroke-width="2"/>
+  <!-- Bars representing conceptual distribution across frequency 1..7 -->
+  <!-- 1x -->
+  <rect x="95" y="210" width="85" height="60" rx="6" fill="#a78bfa"/>
+  <text x="137" y="294" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="15" font-weight="700">1×</text>
+  <text x="137" y="198" text-anchor="middle" fill="#ddd6fe" font-family="system-ui, sans-serif" font-size="13" font-weight="700">2 IDs</text>
+
+  <!-- 2x -->
+  <rect x="205" y="130" width="85" height="140" rx="6" fill="#a78bfa" fill-opacity="0.7"/>
+  <text x="247" y="294" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="15" font-weight="700">2×</text>
+  <text x="247" y="118" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="700">1 ID (335)</text>
+
+  <!-- 3x -->
+  <rect x="315" y="95" width="85" height="175" rx="6" fill="#475569"/>
+  <text x="357" y="294" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15" font-weight="700">3×</text>
+  <text x="357" y="84" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">dense crowd</text>
+
+  <!-- 4x -->
+  <rect x="425" y="145" width="85" height="125" rx="6" fill="#475569"/>
+  <text x="467" y="294" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15" font-weight="700">4×</text>
+
+  <!-- 5x -->
+  <rect x="535" y="195" width="85" height="75" rx="6" fill="#fbbf24" fill-opacity="0.65"/>
+  <text x="577" y="294" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="15" font-weight="700">5×</text>
+  <text x="577" y="184" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12">Part 1 cutoff</text>
+
+  <!-- 6x -->
+  <rect x="645" y="235" width="85" height="35" rx="6" fill="#10b981"/>
+  <text x="687" y="294" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="15" font-weight="700">6×</text>
+  <text x="687" y="224" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="13" font-weight="700">812, 447</text>
+
+  <!-- 7x -->
+  <rect x="755" y="250" width="85" height="20" rx="6" fill="#10b981"/>
+  <text x="797" y="294" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="15" font-weight="700">7×</text>
+  <text x="797" y="238" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="13" font-weight="700">908</text>
+
+  <!-- Callout brackets -->
+  <rect x="82" y="314" width="230" height="32" rx="8" fill="#1e1b38" stroke="#a78bfa"/>
+  <text x="197" y="335" text-anchor="middle" fill="#ddd6fe" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Missing 1 line flips 3× → 2×!</text>
+
+  <rect x="635" y="314" width="230" height="32" rx="8" fill="#0f2922" stroke="#34d399"/>
+  <text x="750" y="335" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Peaks pop above the mean</text>
+</svg>

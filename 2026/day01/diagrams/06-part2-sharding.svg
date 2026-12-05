@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
+  <rect width="960" height="380" rx="16" fill="#0f172a"/>
+  <!-- Step 1 -->
+  <rect x="24" y="30" width="215" height="224" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="131" y="60" text-anchor="middle" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="15" font-weight="700">1. 90 DECADE SHARDS</text>
+  <text x="131" y="82" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">2-digit prefix text search</text>
+  <rect x="44" y="100" width="175" height="26" rx="6" fill="#0f172a"/><text x="131" y="118" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="13">100–109</text>
+  <rect x="44" y="132" width="175" height="26" rx="6" fill="#0f172a"/><text x="131" y="150" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="13">110–119</text>
+  <text x="131" y="178" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="13">⋮  (90 shards)</text>
+  <rect x="44" y="192" width="175" height="26" rx="6" fill="#0f172a"/><text x="131" y="210" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="13">990–999</text>
+  <text x="131" y="238" text-anchor="middle" fill="#ddd6fe" font-family="system-ui, sans-serif" font-size="12" font-weight="600">~22 lines per shard</text>
+
+  <line x1="239" y1="142" x2="265" y2="142" stroke="#a78bfa" stroke-width="3"/>
+  <polygon points="265,136 277,142 265,148" fill="#a78bfa"/>
+
+  <!-- Step 2 -->
+  <rect x="279" y="30" width="215" height="224" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="386" y="60" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">2. CHECKSUM INVARIANT</text>
+  <text x="386" y="82" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Conservation of lines</text>
+  <rect x="299" y="106" width="175" height="62" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="386" y="132" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="14">Σ decade_totals</text>
+  <text x="386" y="156" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="16" font-weight="700">== 1,990 ✓</text>
+  <text x="386" y="198" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Proves 0 lines skipped</text>
+  <text x="386" y="218" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">and 0 double-counted.</text>
+
+  <line x1="494" y1="142" x2="520" y2="142" stroke="#38bdf8" stroke-width="3"/>
+  <polygon points="520,136 532,142 520,148" fill="#38bdf8"/>
+
+  <!-- Step 3 -->
+  <rect x="534" y="30" width="220" height="224" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="644" y="60" text-anchor="middle" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="15" font-weight="700">3. EXACT-VALUE AUDIT</text>
+  <text x="644" y="82" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Check every count ≤ 2</text>
+  <rect x="552" y="102" width="184" height="36" rx="6" fill="#2d1f2f" stroke="#f87171"/>
+  <text x="644" y="125" text-anchor="middle" fill="#fecaca" font-family="monospace" font-size="13">664: 2? → actually 3×</text>
+  <rect x="552" y="146" width="184" height="36" rx="6" fill="#2d1f2f" stroke="#f87171"/>
+  <text x="644" y="169" text-anchor="middle" fill="#fecaca" font-family="monospace" font-size="13">669: 2? → actually 3×</text>
+  <rect x="552" y="190" width="184" height="44" rx="6" fill="#0f2922" stroke="#34d399"/>
+  <text x="644" y="217" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="13" font-weight="700">640(1), 741(1), 335(2)</text>
+
+  <line x1="754" y1="142" x2="780" y2="142" stroke="#34d399" stroke-width="3"/>
+  <polygon points="780,136 792,142 780,148" fill="#34d399"/>
+
+  <!-- Step 4 -->
+  <rect x="794" y="30" width="142" height="224" rx="12" fill="#1e1b38" stroke="#a78bfa" stroke-width="2"/>
+  <text x="865" y="60" text-anchor="middle" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="15" font-weight="700">4. MULTIPLY</text>
+  <text x="865" y="100" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15">640 × 741</text>
+  <text x="865" y="124" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="15">× 335</text>
+  <line x1="812" y1="146" x2="918" y2="146" stroke="#a78bfa" stroke-opacity="0.5"/>
+  <text x="865" y="178" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="16" font-weight="700">158870400</text>
+  <text x="865" y="214" text-anchor="middle" fill="#ddd6fe" font-family="system-ui, sans-serif" font-size="12">All others ≥ 3!</text>
+  <text x="865" y="232" text-anchor="middle" fill="#ddd6fe" font-family="system-ui, sans-serif" font-size="12">2× order check</text>
+
+  <!-- Bottom note -->
+  <rect x="24" y="274" width="912" height="78" rx="12" fill="#1e293b" stroke="#475569"/>
+  <text x="48" y="306" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">WHY 90 SHARDS + EXACT SEARCH WORKED</text>
+  <text x="48" y="332" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">Shrinking shards from ~220 lines (hundreds) to ~22 lines (decades) made manual tallies auditable, and exact-value search caught 2 misreads.</text>
+</svg>

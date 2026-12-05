@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <rect width="960" height="400" rx="16" fill="#0f172a"/>
+
+  <!-- Card 1 -->
+  <rect x="28" y="24" width="440" height="166" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="52" y="58" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="17" font-weight="700">1. External-Memory / MapReduce Sharding</text>
+  <text x="52" y="88" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">When data exceeds RAM (or LLM working memory),</text>
+  <text x="52" y="110" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">partition keys by digit prefix (MSD Radix Partition).</text>
+  <text x="52" y="146" fill="#7dd3fc" font-family="monospace" font-size="13">1,990 lines → 9 buckets (~220) → 90 decades (~22)</text>
+
+  <!-- Card 2 -->
+  <rect x="492" y="24" width="440" height="166" rx="14" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="516" y="58" fill="#34d399" font-family="system-ui, sans-serif" font-size="17" font-weight="700">2. Conservation Invariants (Accounting)</text>
+  <text x="516" y="88" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">Manual work is error-prone unless guarded by a</text>
+  <text x="516" y="110" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">global checksum that must balance before proceeding.</text>
+  <text x="516" y="146" fill="#6ee7b7" font-family="monospace" font-size="13">Σ(90 decade counts) == 1,990 total input lines</text>
+
+  <!-- Card 3 -->
+  <rect x="28" y="210" width="440" height="166" rx="14" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="52" y="244" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="17" font-weight="700">3. Decision-Boundary Auditing</text>
+  <text x="52" y="274" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">You don't need to re-verify all 900 IDs equally —</text>
+  <text x="52" y="296" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">focus exact verification right at the cutoff tier.</text>
+  <text x="52" y="332" fill="#fde68a" font-family="monospace" font-size="13">Part 1: audit 5× tier  |  Part 2: audit ≤2× IDs</text>
+
+  <!-- Card 4 -->
+  <rect x="492" y="210" width="440" height="166" rx="14" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="516" y="244" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="17" font-weight="700">4. Heavy Hitters vs. Rare-Event Tails</text>
+  <text x="516" y="274" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">Streaming algorithms (Count-Min Sketch, Misra-Gries)</text>
+  <text x="516" y="296" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14">find modes cheaply, but minimums demand full scans.</text>
+  <text x="516" y="332" fill="#ddd6fe" font-family="monospace" font-size="13">Modes stand out (6–7×) • Tails hide near mean (2.21×)</text>
+</svg>

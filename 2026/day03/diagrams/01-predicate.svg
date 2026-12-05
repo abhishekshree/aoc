@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <rect width="960" height="420" rx="16" fill="#0f172a"/>
+  <text x="40" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="22" font-weight="700">A square is four trees on a diagonal</text>
+  <text x="40" y="68" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Corners only. Trees on the edges or inside are allowed — that is why a full 5×5 block scores 30.</text>
+
+  <!-- mini grid 5x5, cell 56 -->
+  <g transform="translate(60,110)">
+    <g stroke="#1e293b" stroke-width="1">
+      <rect x="0" y="0" width="280" height="280" fill="#0b1120"/>
+      <line x1="56" y1="0" x2="56" y2="280"/><line x1="112" y1="0" x2="112" y2="280"/><line x1="168" y1="0" x2="168" y2="280"/><line x1="224" y1="0" x2="224" y2="280"/>
+      <line x1="0" y1="56" x2="280" y2="56"/><line x1="0" y1="112" x2="280" y2="112"/><line x1="0" y1="168" x2="280" y2="168"/><line x1="0" y1="224" x2="280" y2="224"/>
+    </g>
+    <!-- whole grid is trees -->
+    <rect x="0" y="0" width="280" height="280" fill="#22c55e" opacity="0.18"/>
+    <!-- highlighted d=2 square: rows 1,3 cols 1,3 -->
+    <rect x="4" y="4" width="216" height="216" fill="none" stroke="#38bdf8" stroke-width="3"/>
+    <circle cx="4" cy="4" r="9" fill="#22c55e"/>
+    <circle cx="220" cy="4" r="9" fill="#22c55e"/>
+    <circle cx="4" cy="220" r="9" fill="#22c55e"/>
+    <circle cx="220" cy="220" r="9" fill="#22c55e"/>
+  </g>
+
+  <text x="380" y="130" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15">Predicate for side d:</text>
+  <text x="380" y="164" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="14">tree(r, c)</text>
+  <text x="380" y="188" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="14">tree(r, c+d)</text>
+  <text x="380" y="212" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="14">tree(r+d, c)</text>
+  <text x="380" y="236" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="14">tree(r+d, c+d)</text>
+
+  <line x1="380" y1="262" x2="900" y2="262" stroke="#334155"/>
+  <text x="380" y="292" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15">Full 5×5 block:</text>
+  <text x="380" y="324" fill="#34d399" font-family="ui-monospace, monospace" font-size="16">4² + 3² + 2² + 1² = 16 + 9 + 4 + 1 = 30</text>
+  <text x="380" y="356" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">All four sizes count, including squares with trees on their edges.</text>
+</svg>

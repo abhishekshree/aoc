@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <rect width="960" height="420" rx="16" fill="#0f172a"/>
+  <text x="40" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="22" font-weight="700">A square is one span that collides with itself</text>
+  <text x="40" y="68" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Record each horizontal span as the key (left column, length). A square is that key in two rows exactly d apart.</text>
+
+  <!-- row r -->
+  <text x="60" y="140" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="14">row r</text>
+  <line x1="140" y1="150" x2="860" y2="150" stroke="#334155" stroke-width="2"/>
+  <circle cx="300" cy="150" r="10" fill="#22c55e"/>
+  <circle cx="500" cy="150" r="10" fill="#22c55e"/>
+  <line x1="300" y1="150" x2="500" y2="150" stroke="#38bdf8" stroke-width="5"/>
+  <text x="400" y="128" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="14">span (c, d)</text>
+
+  <!-- vertical side -->
+  <line x1="300" y1="150" x2="300" y2="290" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="500" y1="150" x2="500" y2="290" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="400" y="228" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="14">gap = d</text>
+
+  <!-- row r+d -->
+  <text x="60" y="310" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="14">row r+d</text>
+  <line x1="140" y1="300" x2="860" y2="300" stroke="#334155" stroke-width="2"/>
+  <circle cx="300" cy="300" r="10" fill="#22c55e"/>
+  <circle cx="500" cy="300" r="10" fill="#22c55e"/>
+  <line x1="300" y1="300" x2="500" y2="300" stroke="#38bdf8" stroke-width="5"/>
+  <text x="400" y="330" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="14">same span (c, d)</text>
+
+  <text x="560" y="200" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="14">answer = Σ_{key (c,d)}</text>
+  <text x="560" y="230" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="14">  # row pairs r, r+d</text>
+  <text x="560" y="260" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="14">  carrying that key</text>
+
+  <line x1="40" y1="360" x2="920" y2="360" stroke="#334155"/>
+  <text x="40" y="392" fill="#34d399" font-family="system-ui, sans-serif" font-size="14">Equivalently: C(d) = Σ T(r,c)·T(r,c+d)·T(r+d,c)·T(r+d,c+d), summed over d — a diagonal 4-point correlation.</text>
+</svg>

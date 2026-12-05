@@ -1,15 +1,14 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // LLM-only Advent of Code, daily: no code execution for answering, no answer lookup. Downloading (public puzzle page + own input) allowed. Shell is restricted to curl/wget downloads; nothing downloaded can be executed. Reading, editing, and skills are unaffected.
+  // LLM-only Advent of Code, daily: explicit deny list (no programming/code execution,
+  // no shell commands except the fixed downloader, no web search/fetch). Subagents are
+  // permitted and inherit these exact same constraints.
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "deny" },
-    { "action": "shell", "resource": "curl *", "effect": "allow" },
-    { "action": "shell", "resource": "wget *", "effect": "allow" },
+    { "action": "shell", "resource": "python3 download.py *", "effect": "allow" },
     { "action": "shell", "resource": "*answer*", "effect": "deny" },
     { "action": "execute", "resource": "*", "effect": "deny" },
-    { "action": "subagent", "resource": "*", "effect": "deny" },
     { "action": "websearch", "resource": "*", "effect": "deny" },
-    { "action": "webfetch", "resource": "*", "effect": "deny" },
-    { "action": "webfetch", "resource": "https://adventofcode.com/2026/day/*", "effect": "allow" }
+    { "action": "webfetch", "resource": "*", "effect": "deny" }
   ]
 }

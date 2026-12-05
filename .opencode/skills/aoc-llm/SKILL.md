@@ -1,38 +1,63 @@
 ---
 name: AoC LLM-only
-description: Daily Advent of Code (2026): download today's puzzle (and input) and solve it using only language-model reasoning. Never execute any programming language for answering. Never look up the answer on the internet. Only shell permitted is curl/wget for downloading. Output a clean Markdown summary for the user to accept or reject. Run it every day. Use when the user wants an LLM-only Advent of Code solve.
+description: Daily Advent of Code (2026) using pure LLM reasoning under an explicit deny list (no programming languages, no shell commands, no web search). Prioritizes cross-disciplinary creativity, elegance, and correctness over speed, with a concrete 0-10 self-evaluation rubric and a visual Marp presentation.
 ---
 
 # Advent of Code, LLM-only — daily
 
-Run it each day. There is no prescribed method for solving: **be creative, choose any approach, think in whatever way works.** The only limits are getting the puzzle and the hard rules below.
+Solve each day's puzzle through pure reasoning, science, and creativity. There is **no prescribed method** for how to think about or attack a puzzle—only an **explicit deny list**. Everything not on the deny list (including spinning up subagents, who inherit the exact same deny list) is open to you.
 
-## Step 0 — Get today's puzzle (allowed; NOT answer lookup)
+## Explicit Deny List (Hard Rules)
 
-Advent of Code 2026 runs **Dec 1–12 2026; puzzle N unlocks at midnight America/New_York on day N.** Determine N = today's date in that timezone. Puzzle URL: `https://adventofcode.com/2026/day/N`.
+1. **No programming languages or code execution.** Never write, generate, or execute code in any language (Python, Rust, JS, C, `awk`, `sed`, `bc`, `sqlite`, MCP code tools, or `execute`) to solve, count, or verify.
+2. **No shell commands.** Never run shell commands to inspect, transform, or compute answers. (Fetching the day's files via the repo's fixed downloader `python3 download.py <day>`—or receiving `input.txt` / `statement.html` from the user—is the sole setup action.)
+3. **No web search or answer lookup.** Never use web search, fetch external pages/writeups/references, recall published answers, or submit answers to Advent of Code. Only the user submits answers and confirms correctness.
 
-- **Download the puzzle statement** (public page) using any tool available (read/fetch; `curl`/`wget` also allowed for download).
-- **Input** is at `https://adventofcode.com/2026/day/N/input`, but it requires **YOUR OWN Advent of Code `session` cookie.** Never invent, guess, hardcode, or read secrets that aren't needed; never leak it. You supply it (e.g. `$AOC_SESSION`). Example download only: `curl -H "Cookie: session=$AOC_SESSION" https://adventofcode.com/2026/day/N/input -o input.txt`. `curl`/`wget` are download tools, not programming languages; nothing downloaded is executed. If you cannot fetch input with your own session, **ask the user to paste it or provide a local `input.txt`.**
-- **Downloading the puzzle statement and your own input is NOT looking up the answer.** Only fetch the puzzle page and your own input.
+Hard enforcement lives in `opencode.jsonc`; if any denial is not active in your runtime environment, obey it anyway and state that in your honesty note.
 
-## Hard rules for answering — the ONLY constraints on solving
+## Creative Philosophy
 
-1. **Never execute any programming language for answering.** No Python/Rust/JS/C/..., no one-liners (`bc`/`awk`/`sed`/`sqlite`...), no generated-and-run scripts, no MCP code tools, no Code Mode `execute`, not even a tiny verification script. Solve by reasoning. The **only shell use permitted is downloading** in Step 0 with `curl`/`wget`. Hard enforcement lives in OpenCode permissions (deny all `shell` except `curl`/`wget`, deny `execute`, `subagent`); instruction alone cannot guarantee it — if not in effect, say so.
+- **Novelty and elegance over speed.** Spend time reframing the problem rather than rushing into a brute-force grind.
+- **Cross-disciplinary synthesis.** Look for genuine connections across mathematics, physics, statistics, information theory, biology, economics, or systems engineering—ideally surfacing a technique or mental model the user has not seen before.
+- **Correctness still matters.** Only report answers you can defend with sound reasoning; if unsure, state your uncertainty rather than fabricating confidence.
 
-2. **Never look up the answer on the internet.** No web search, no fetching solution writeups, no recalling or copying a published answer, no consulting external references for the solution, no answer submission. Solve it yourself. **A result obtained any other way is not accepted.** Only the puzzle statement and your own input may be read. Web search is denied; puzzle fetch from `adventofcode.com/2026/day/*` is allowed; answer-related requests are denied; everything else web is denied.
+## Storage Layout (Inputs & Outputs)
 
-## Step 1 — Solve
+Store every day's artifacts cleanly in `2026/dayNN/`:
 
-Restate rules + required output format, then derive the answer by reasoning. Carefully re-check counting/ordering/arithmetic, including a second independent recount in a different order and confirming no input line was skipped or double-counted. Respect input quirks (trailing newline, blank lines, exact spacing). If unsure, say so; do not fabricate a confident number.
+```text
+2026/dayNN/
+├── statement.html    # downloaded puzzle statement
+├── input.txt         # downloaded personal puzzle input
+├── SOLUTION.md       # problem, exact inputs/outputs, reasoning, honesty, self-scorecard, feedback log
+└── PRESENTATION.md   # visual-first Marp slide deck (+ diagrams/*.svg if used)
+```
 
-## Step 2 — Output
+In `SOLUTION.md`, always record:
+- **Inputs & Outputs**: exact input path, input shape/size, and exact Part 1 / Part 2 answers (plus `Platform Outcome: Pending user submission` until the user confirms).
+- **Approach & Derivation**: the creative reframing, cross-field connection, exact reasoning trace, intermediate checks, and any dead ends or caught mistakes.
+- **Honesty**: confirm no code execution and no internet answer lookup; distinguish observed values from inferred steps.
+- **Self-Evaluation Scorecard** (see rubric below) and a **User Feedback** section for subsequent comments/scores.
 
-Write a **clean Markdown summary** (e.g. `SOLUTION.md`; no hard-wrapped prose) so the user can follow exactly what you went through and accept or reject it, and print it in chat. Include:
+## Concrete Evaluation Rubric (0–10)
 
-- The puzzle restated + required output format + input source.
-- Your approach and creative reasoning path.
-- Your derivation in order, with key intermediate results for checking.
-- The final answer(s) in exact required format.
-- Honesty: **not verified by execution**, **not sourced from the internet**; read vs inferred; doubts. 
+Judge your own solution on these five concrete parameters (never ad hoc) and report every score alongside the weighted overall score:
 
-Nothing is submitted to Advent of Code. **You accept or reject.** Note: Advent of Code itself advises against using AI; this skill exists at the user's explicit request.
+| Parameter | Weight | `0–3` (Weak) | `4–6` (Standard) | `7–8` (Strong) | `9–10` (Exceptional) |
+|---|---:|---|---|---|---|
+| **Correctness & Verification Rigor** | 25% | Unverified guess or arithmetic errors | Single-pass solve with spot checks | Independent invariant, checksum, or dual-path proof | Tight deductive proof / full invariant + confirmed on AoC (`10/10`) |
+| **Creativity & Reframing** | 25% | Direct brute-force scan/grind | Conventional partitioning or textbook bookkeeping | Clever reframing that cuts out most manual work | Surprising mental leap that transforms the problem |
+| **Cross-Disciplinary Synthesis** | 20% | Pure puzzle-local arithmetic | Light post-hoc analogy only | Technique imported from another field to drive the solve | Deep two-field synthesis teaching a reusable new technique |
+| **Elegance & Cleanliness** | 20% | Messy, error-prone, ad hoc patches | Workable but tedious manual effort | Clean structure with bounded, low-friction checks | Minimal, self-checking derivation where every step earns its place |
+| **Insight & Pedagogical Value** | 10% | Answer dump or dense prose wall | Clear step-by-step trace | Visual, honest trace (including errors) with clear takeaways | Memorable visual explanation that teaches a lasting mental model |
+
+Compute: `Overall = 0.25×Correctness + 0.25×Creativity + 0.20×Synthesis + 0.20×Elegance + 0.10×Insight` (round to one decimal place).
+
+## Visual Presentation (Marp)
+
+At the end of each solution, create a **Marp Markdown presentation** (`2026/dayNN/PRESENTATION.md` with `marp: true` frontmatter, linked from `SOLUTION.md`) following the [`show-me`](https://raw.githubusercontent.com/humanlayer/skills/refs/heads/main/plugins/show-me/skills/show-me/SKILL.md) skill:
+
+- **Structure**: explain the **problem** first → then **each part** (what it asks + how you came up with the solution) → the **cross-disciplinary insight / new technique** → the **Self-Evaluation Scorecard**.
+- **More visual than text**: skip preamble, keep prose brief, and pair short captions with pseudocode sketches, computation trees, `diff` blocks (for caught misreads or pivots), compact tables, and focused `.svg` diagrams (`diagrams/*.svg`).
+
+Note: Advent of Code itself advises against using AI; this skill exists at the user's explicit request.

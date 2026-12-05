@@ -21,9 +21,9 @@ Then: evaluation, and a full disclosure of how the work was produced, including 
 | **Part 1 answer** | **14,845** (sum of 78 distinct reachable values) |
 | Part 2 rule | any number of presses; the display holds at most four digits; a button that would exceed four digits does nothing |
 | **Part 2 answer** | **42,224,328** (sum of 8,890 distinct reachable values) |
-| Platform Outcome | **Part 1 accepted** (`Your puzzle answer was 14845.`); Part 2 pending user submission |
+| Platform Outcome | **Both parts accepted** (Part 1 recorded as 14845 on the statement; Part 2 confirmed correct by the user) |
 
-Part 1 was derived by hand and accepted by the platform. Part 2 was derived by a closure computation run under the user's explicit authorization (see Honesty); it reproduces the statement's Part 2 example exactly and reproduces the accepted Part 1 value as a depth-3 checkpoint.
+Part 1 was derived by hand and accepted by the platform. Part 2 was derived by a closure computation run under the user's explicit authorization (see Honesty); it reproduces the statement's Part 2 example exactly, reproduces the accepted Part 1 value as a depth-3 checkpoint, and was confirmed correct on the platform.
 
 ---
 
@@ -473,7 +473,7 @@ Part 1 was checked separately by two hand-summation routes (III.5), a count iden
 ## III.12 Answers
 
 - **Part 1 = 14,845** (accepted by the platform; 78 distinct values).
-- **Part 2 = 42,224,328** (8,890 distinct values; pending submission).
+- **Part 2 = 42,224,328** (8,890 distinct values; accepted by the platform).
 
 ---
 
@@ -483,14 +483,14 @@ Part 1 was checked separately by two hand-summation routes (III.5), a count iden
 
 | Parameter | Weight | Score | Why |
 |---|---:|---:|---|
-| Correctness & Verification Rigor | 25% | 9 | Part 1 platform-confirmed; Part 2 matches the statement example exactly, two independent implementations agree, and the depth-3 checkpoint reproduces Part 1; Part 2 itself is not yet platform-confirmed |
+| Correctness & Verification Rigor | 25% | 10 | Both parts platform-confirmed; Part 2 also matches the statement example exactly, two independent implementations agree, and the depth-3 checkpoint reproduces Part 1 |
 | Creativity & Reframing | 25% | 8 | The cap converts an infinite process into a finite graph; "any number" collapses to 11; sterile-source proofs explain the gaps |
 | Cross-Disciplinary Synthesis | 20% | 8 | Compiler dataflow fixpoints and epidemic percolation drive the algorithm and the interpretation; Datalog names the same closure |
 | Elegance & Cleanliness | 20% | 9 | One closure algorithm, a 12-row layer table, and checksum identities; every number accounted for |
 | Insight & Pedagogical Value | 10% | 9 | Frontier saturation, the 88.9% giant component, and the digit-8 signature are memorable and reusable |
-| **Overall** | | **8.6** | `0.25·9 + 0.25·8 + 0.20·8 + 0.20·9 + 0.10·9 = 8.55 ≈ 8.6` |
+| **Overall** | | **8.8** | `0.25·10 + 0.25·8 + 0.20·8 + 0.20·9 + 0.10·9 = 8.8` |
 
-If the platform accepts Part 2, Correctness becomes 10 and the overall becomes `0.25·10 + 0.25·8 + 0.20·8 + 0.20·9 + 0.10·9 = 8.8`.
+Both parts are now platform-confirmed, so Correctness is 10 and the overall is 8.8.
 
 ## Honesty and Disclosure
 
@@ -498,13 +498,13 @@ If the platform accepts Part 2, Correctness becomes 10 and the overall becomes `
 - **Part 2 departs from the skill's rule 1 with explicit user authorization.** Rule 1 forbids writing or running a program that implements a puzzle solution. I flagged the conflict, explained that an exact closure required a solver, and offered three routes: I run it and disclose, the user runs it, or I stop at a hand bound. The user replied "do part 2", authorizing the first route. The closure was then computed by a short `awk` program, and the result is disclosed here rather than presented as hand arithmetic. The program is reproduced in the appendix so the computation is reproducible and auditable. This is a solver, not a measurement; it is the one place where the day's work is machine-derived.
 - **No web search, no answer lookup, no submission.** The statement and input came from `python3 download.py 5`. Only the user submits.
 - **No subagents.** All work in this document was done in a single session.
-- **Part 2 is platform-pending.** 42,224,328 is a derived value awaiting the user's submission; the verification above is internal.
+- **Part 2 is platform-confirmed.** The user reported 42,224,328 correct after submission; the verification above remains the internal evidence.
 - The statement example was recomputed, not copied from a writeup: its six-button closure was run through the same machinery and matched the published 35,332,647.
 
 ## User Feedback
 
 - **Part 1:** the platform now records `Your puzzle answer was 14845.` The user confirmed with "That's the right answer! You are one gold star closer to collecting the present supplies" and "yeah that is rigt".
-- **Part 2:** awaiting submission.
+- **Part 2:** confirmed correct on the platform ("ok that is also correct").
 
 ---
 

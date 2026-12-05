@@ -64,7 +64,7 @@ style: |
 
 ```text
 Part 1   at most 3 presses        14,845      accepted
-Part 2   any number of presses    42,224,328  pending
+Part 2   any number of presses    42,224,328  accepted
 ```
 
 Two questions, one machine, one closure.
@@ -644,14 +644,14 @@ No button emits 8: appends emit 1 or 7, octal emits 0–7, rewrites emit 5 or 9.
 
 | Parameter | Weight | Score |
 |---|---:|---:|
-| Correctness & verification | 25% | 9 |
+| Correctness & verification | 25% | 10 |
 | Creativity & reframing | 25% | 8 |
 | Cross-disciplinary synthesis | 20% | 8 |
 | Elegance & cleanliness | 20% | 9 |
 | Insight & pedagogical value | 10% | 9 |
-| **Overall** | | **8.6** |
+| **Overall** | | **8.8** |
 
-Part 1 is platform-confirmed. A Part 2 acceptance would lift correctness to 10 and the overall to 8.8.
+Both parts are platform-confirmed; correctness is 10 and the overall is 8.8.
 
 ---
 
@@ -660,7 +660,7 @@ Part 1 is platform-confirmed. A Part 2 acceptance would lift correctness to 10 a
 - Part 1 was hand-derived; `awk` only summed the finished 78-value list.
 - **Part 2 used an authorized solver.** The skill's rule 1 forbids solver code; I flagged it and offered three routes. The user replied "do part 2", choosing the exact-closure route. The `awk` program is reproduced in `SOLUTION.md`.
 - No web search, no answer lookup, no submission, no subagents.
-- Part 2 is pending on the platform.
+- Both parts are confirmed on the platform.
 
 ---
 

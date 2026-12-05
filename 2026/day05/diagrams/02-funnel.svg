@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <text x="480" y="34" fill="#f8fafc" font-size="24" font-weight="700" text-anchor="middle">The path-to-value map is not injective</text>
+
+  <path d="M180,62 L780,62 L580,238 L380,238 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="180" y="62" width="600" height="44" fill="#1e293b"/>
+  <text x="480" y="90" fill="#e2e8f0" font-size="17" text-anchor="middle">820 button sequences (1 + 9 + 81 + 729)</text>
+
+  <rect x="380" y="238" width="200" height="46" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="480" y="267" fill="#fbbf24" font-size="17" font-weight="700" text-anchor="middle">78 values</text>
+
+  <text x="700" y="170" fill="#7dd3fc" font-size="15">10.5 paths</text>
+  <text x="700" y="190" fill="#7dd3fc" font-size="15">per value</text>
+  <text x="700" y="220" fill="#94a3b8" font-size="13">many syntheses,</text>
+  <text x="700" y="240" fill="#94a3b8" font-size="13">one compound</text>
+
+  <text x="240" y="180" fill="#94a3b8" font-size="13">path labels</text>
+  <text x="240" y="202" fill="#94a3b8" font-size="13">carry 9.68 bits</text>
+  <text x="240" y="240" fill="#94a3b8" font-size="13">state set needs</text>
+  <text x="240" y="262" fill="#94a3b8" font-size="13">6.29 bits</text>
+
+  <text x="480" y="316" fill="#e2e8f0" font-size="15" text-anchor="middle">Sum the set, never the paths: 0 is reached by six first presses, 777 by one.</text>
+</svg>

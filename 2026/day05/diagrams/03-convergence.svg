@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="32" fill="#f8fafc" font-size="24" font-weight="700" text-anchor="middle">Two pathways, one compound: 36</text>
+
+  <g fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#ar2)">
+    <line x1="196" y1="90" x2="368" y2="90"/>
+    <line x1="196" y1="270" x2="368" y2="270"/>
+    <line x1="492" y1="98" x2="666" y2="166"/>
+    <line x1="492" y1="262" x2="666" y2="194"/>
+  </g>
+
+  <g fill="#7dd3fc" font-size="15" text-anchor="middle">
+    <text x="282" y="78">*6</text>
+    <text x="282" y="258">*6</text>
+    <text x="590" y="118">*6</text>
+    <text x="590" y="268">oct</text>
+  </g>
+
+  <g text-anchor="middle">
+    <circle cx="140" cy="90" r="44" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="140" cy="270" r="44" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="430" cy="90" r="44" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="430" cy="270" r="44" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="740" cy="180" r="52" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+
+    <text x="140" y="100" fill="#e2e8f0" font-size="28" font-weight="700">1</text>
+    <text x="140" y="280" fill="#e2e8f0" font-size="28" font-weight="700">5</text>
+    <text x="430" y="100" fill="#e2e8f0" font-size="28" font-weight="700">6</text>
+    <text x="430" y="280" fill="#e2e8f0" font-size="28" font-weight="700">30</text>
+    <text x="740" y="191" fill="#fbbf24" font-size="32" font-weight="700">36</text>
+
+    <text x="140" y="152" fill="#94a3b8" font-size="12">1 press</text>
+    <text x="140" y="332" fill="#94a3b8" font-size="12">1 press</text>
+    <text x="430" y="152" fill="#94a3b8" font-size="12">2 presses</text>
+    <text x="430" y="332" fill="#94a3b8" font-size="12">2 presses</text>
+    <text x="740" y="252" fill="#94a3b8" font-size="12">3 presses</text>
+  </g>
+
+  <text x="480" y="316" fill="#e2e8f0" font-size="14" text-anchor="middle">[1][*6][*6] and [5][*6][oct] both land on 36 — the value is counted once.</text>
+</svg>

@@ -2,8 +2,8 @@
 marp: true
 theme: default
 paginate: true
-backgroundColor: #0b1120
-color: #e2e8f0
+backgroundColor: '#0b1120'
+color: '#e2e8f0'
 style: |
   section {
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -46,6 +46,16 @@ style: |
   td, th {
     border: 1px solid #334155;
     padding: 8px 12px;
+  }
+  /* Marp's default theme paints table rows white and stripes even rows. */
+  section table tr { background-color: #0f172a !important; }
+  section table th {
+    background-color: #1e293b !important;
+    color: #38bdf8 !important;
+  }
+  section table td {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
   }
   blockquote {
     border-left: 4px solid #fbbf24;

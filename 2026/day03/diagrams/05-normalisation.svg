@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <rect width="960" height="420" rx="16" fill="#0f172a"/>
+  <text x="40" y="42" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Counting each square exactly once</text>
+  <text x="40" y="68" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">A square has four directed edges. A sign test on the direction picks exactly one of them.</text>
+
+  <!-- square with four directed edges -->
+  <polygon points="160,90 260,140 210,240 110,190" fill="#38bdf8" fill-opacity="0.12" stroke="#334155" stroke-width="2"/>
+
+  <line x1="160" y1="90" x2="256" y2="138" stroke="#34d399" stroke-width="4"/>
+  <text x="205" y="112" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="13">u</text>
+
+  <line x1="260" y1="140" x2="214" y2="236" stroke="#fbbf24" stroke-width="3"/>
+  <text x="252" y="200" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="13">v</text>
+
+  <line x1="210" y1="240" x2="114" y2="192" stroke="#f87171" stroke-width="3"/>
+  <text x="176" y="234" text-anchor="middle" fill="#f87171" font-family="ui-monospace, monospace" font-size="13">−u</text>
+
+  <line x1="110" y1="190" x2="156" y2="94" stroke="#f87171" stroke-width="3"/>
+  <text x="100" y="150" text-anchor="end" fill="#f87171" font-family="ui-monospace, monospace" font-size="13">−v</text>
+
+  <circle cx="160" cy="90" r="5" fill="#f8fafc"/>
+  <circle cx="260" cy="140" r="5" fill="#f8fafc"/>
+  <circle cx="210" cy="240" r="5" fill="#f8fafc"/>
+  <circle cx="110" cy="190" r="5" fill="#f8fafc"/>
+
+  <text x="120" y="80" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12">P</text>
+  <text x="272" y="140" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12">P+u</text>
+  <text x="222" y="256" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12">P+u+v</text>
+  <text x="98" y="188" text-anchor="end" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="12">P+v</text>
+
+  <!-- table -->
+  <rect x="330" y="96" width="600" height="288" rx="12" fill="#1e293b" stroke="#334155"/>
+  <text x="354" y="126" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Normalisation: keep only directions with (Δrow ≥ 1, Δcol ≥ 0)</text>
+
+  <text x="354" y="158" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="13">edge    vector      Δrow       Δcol       kept?</text>
+  <line x1="354" y1="168" x2="906" y2="168" stroke="#334155"/>
+
+  <text x="354" y="194" fill="#34d399" font-family="ui-monospace, monospace" font-size="13">u       (a,b)       a ≥ 1 ✓    b ≥ 0 ✓    YES</text>
+  <text x="354" y="220" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">v       (−b,a)      −b ≤ 0 ✗   a ≥ 0 ✓    no</text>
+  <text x="354" y="246" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">−u      (−a,−b)     −a &lt; 0 ✗   −b ≤ 0 ✗   no</text>
+  <text x="354" y="272" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="13">−v      (b,−a)      b ≥ 1 ✓    −a &lt; 0 ✗   no</text>
+
+  <line x1="354" y1="292" x2="906" y2="292" stroke="#334155"/>
+  <text x="354" y="318" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">Exactly one direction survives, so one representation per square.</text>
+  <text x="354" y="344" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Allowing all four edges multiplies by 4 — a built-in check:</text>
+  <text x="354" y="368" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="13">8,912 = 4 × 2,228   ·   784 = 4 × 196 (7×7 calibration)</text>
+</svg>

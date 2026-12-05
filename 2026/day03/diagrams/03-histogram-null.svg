@@ -51,6 +51,6 @@
   <rect x="548" y="284" width="320" height="22" fill="#34d399"/>
   <text x="878" y="300" fill="#34d399" font-family="ui-monospace, monospace" font-size="15" font-weight="700">400</text>
 
-  <text x="540" y="352" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13">7.7× the row-conditioned null</text>
-  <text x="540" y="376" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">1,360 of 1,561 trees are corners of a square.</text>
+  <text x="540" y="352" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13">7.7× the row-conditioned null · 11.4× the global null</text>
+  <text x="540" y="376" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">677 of 1,561 trees (43%) are corners of an aligned square (Poisson ≈ 9%).</text>
 </svg>

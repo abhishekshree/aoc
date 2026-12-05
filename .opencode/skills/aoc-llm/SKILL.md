@@ -9,8 +9,8 @@ Solve each day's puzzle through pure reasoning, science, and creativity. There i
 
 ## Explicit Deny List (Hard Rules)
 
-1. **No programming languages or code execution.** Never write, generate, or execute code in any language (Python, Rust, JS, C, `awk`, `sed`, `bc`, `sqlite`, MCP code tools, or `execute`) to solve, count, or verify.
-2. **No shell commands.** Never run shell commands to inspect, transform, or compute answers. (Fetching the day's files via the repo's fixed downloader `python3 download.py <day>`—or receiving `input.txt` / `statement.html` from the user—is the sole setup action.)
+1. **No programming languages or code execution** to *solve* the puzzle. Never write or run a program (Python, Rust, JS, C, `bc`, `sqlite`, MCP code tools, `execute`) that implements a puzzle solution, and never re-run a prior solution.
+2. **No shell commands except two narrow cases.** (a) The repo's fixed downloader `python3 download.py <day>`, or receiving `input.txt` / `statement.html` from the user. (b) **Read-only measurement of already-downloaded puzzle files** using standard text utilities (`wc`, `tr`, `awk`, `sed`, `sort`, `uniq`, `cut`, `paste`, `fold`, `head`, `tail`, `cat`, `grep`) — for length checks, histograms, and counting/statistics that replace error-prone hand counting. This exception must not fetch external data, submit answers, or re-run prior solutions; the puzzle reasoning and derivation still come from you.
 3. **No web search or answer lookup.** Never use web search, fetch external pages/writeups/references, recall published answers, or submit answers to Advent of Code. Only the user submits answers and confirms correctness.
 
 Hard enforcement lives in `opencode.jsonc`; if any denial is not active in your runtime environment, obey it anyway and state that in your honesty note.

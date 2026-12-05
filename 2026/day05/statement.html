@@ -87,10 +87,10 @@ on Mastodon.
 
 -->
 <body>
-<header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2026/about">[About]</a></li><li><a href="/2026/events">[Events]</a></li><li><a href="/2026/shop">[Shop]</a></li><li><a href="/2026/settings">[Settings]</a></li><li><a href="/2026/auth/logout">[Log Out]</a></li></ul></nav><div class="user">abhishekshree <span class="star-count">8*</span></div></div><div><h1 class="title-event">&nbsp;&nbsp;&nbsp;<span class="title-event-wrap">$year=</span><a href="/2026">2026</a><span class="title-event-wrap">;</span></h1><nav><ul><li><a href="/2026">[Calendar]</a></li><li><a href="/2026/support">[AoC++]</a></li><li><a href="/2026/sponsors">[Sponsors]</a></li><li><a href="/2026/leaderboard/private">[Leaderboards]</a></li><li><a href="/2026/stats">[Stats]</a></li></ul></nav></div></header>
+<header><div><h1 class="title-global"><a href="/">Advent of Code</a></h1><nav><ul><li><a href="/2026/about">[About]</a></li><li><a href="/2026/events">[Events]</a></li><li><a href="/2026/shop">[Shop]</a></li><li><a href="/2026/settings">[Settings]</a></li><li><a href="/2026/auth/logout">[Log Out]</a></li></ul></nav><div class="user">abhishekshree <span class="star-count">9*</span></div></div><div><h1 class="title-event">&nbsp;&nbsp;&nbsp;<span class="title-event-wrap">sub y{</span><a href="/2026">2026</a><span class="title-event-wrap">}</span></h1><nav><ul><li><a href="/2026">[Calendar]</a></li><li><a href="/2026/support">[AoC++]</a></li><li><a href="/2026/sponsors">[Sponsors]</a></li><li><a href="/2026/leaderboard/private">[Leaderboards]</a></li><li><a href="/2026/stats">[Stats]</a></li></ul></nav></div></header>
 
 <div id="sidebar">
-<div id="sponsor"><div class="quiet">Our <a href="/2026/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="/2026/sponsors/redirect?url=https%3A%2F%2Fwww%2Easi%2Ecom%2F" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">ASI</a> - AI software that orchestrates critical infrastructure and defense. Fast track your application: asi.com/squawk</div></div>
+<div id="sponsor"><div class="quiet">Our <a href="/2026/sponsors">sponsors</a> help make Advent of Code possible:</div><div class="sponsor"><a href="/2026/sponsors/redirect?url=https%3A%2F%2Fentire%2Ecom%2Fadvent%2Dof%2Dcode" target="_blank" onclick="if(ga)ga('send','event','sponsor','sidebar',this.href);" rel="noopener">Entire</a> - The Git forge for agent-human collaboration. Host code and agent sessions together on the fastest Git network. Give your team and your agents the context to understand, collaborate, and ship. Merge code with confidence.</div></div>
 </div><!--/sidebar-->
 
 <main>
@@ -138,12 +138,19 @@ on Mastodon.
 <p>The sum of all of these numbers (counting each distinct number only once) is <code><em>4268</em></code>.</p>
 <p>Considering just the buttons on the Elves' fancy microwave, <em>what is the sum of every number reachable in at most three button presses?</em></p>
 </article>
-<p>To begin, <a href="5/input" target="_blank">get your puzzle input</a>.</p>
-<form method="post" action="5/answer"><input type="hidden" name="level" value="1"/><p>Answer: <input type="text" name="answer" autocomplete="off"/> <input type="submit" value="[Submit]"/></p></form>
+<p>Your puzzle answer was <code>14845</code>.</p><p class="day-success">The first half of this puzzle is complete! It provides one gold star: *</p>
+<article class="day-desc"><h2 id="part2">--- Part Two ---</h2><p>Sometimes, when their code is <a href="https://xkcd.com/303/" target="_blank">compiling</a>, the Elves have time for <em>more</em> than three button presses. They'd like to know <em>every</em> number they can make using the buttons on the fancy microwave.</p>
+<p>Of course, even fancy microwaves have limits, regardless of what the fancy salespeople want you to believe. In this case, the fancy microwave's screen can only display <em>at most four digits</em>. As a safety feature, if a button would cause the value displayed by the screen to exceed four digits, that button instead <em>does nothing</em>.</p>
+<p>So, if the displayed value were <code>4096</code>, pushing <code>[*2]</code> would change the value to <code>8192</code>. However, pushing <code>[*2]</code> while the screen shows <code>8192</code> would have no effect, leaving the displayed value as <code>8192</code>.</p>
+<p>Consider the above example again. Starting from <code>0</code>, you could obtain many different numbers with <em>any number of button presses</em>. The sum of every distinct number you could obtain is <code><em>35332647</em></code>.</p>
+<p><em>What is the sum of every number reachable in any number of button presses?</em></p>
+</article>
+<form method="post" action="5/answer"><input type="hidden" name="level" value="2"/><p>Answer: <input type="text" name="answer" autocomplete="off"/> <input type="submit" value="[Submit]"/></p></form>
+<p>Although it hasn't changed, you can still <a href="5/input" target="_blank">get your puzzle input</a>.</p>
 <p>You can also <span class="share">[Share<span class="share-content">on
-  <a href="https://bsky.app/intent/compose?text=%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5" target="_blank">Bluesky</a>
-  <a href="https://twitter.com/intent/tweet?text=%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
-  <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
+  <a href="https://bsky.app/intent/compose?text=I%27ve+completed+Part+One+of+%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5" target="_blank">Bluesky</a>
+  <a href="https://twitter.com/intent/tweet?text=I%27ve+completed+Part+One+of+%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
+  <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+Part+One+of+%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
 ></span>]</span> this puzzle.</p>
 </main>
 

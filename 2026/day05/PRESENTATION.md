@@ -60,26 +60,26 @@ style: |
 
 # Day 5 — Rhythmic Factory
 
-**Reachability in three presses**
+**Reachability with three presses, then with no limit**
 
 ```text
-Part 1   sum of distinct values   14,845
-Part 2   locked until Part 1 is submitted
+Part 1   at most 3 presses        14,845      accepted
+Part 2   any number of presses    42,224,328  pending
 ```
 
-Part 1 derived and double-checked; awaiting submission.
+Two questions, one machine, one closure.
 
 ---
 
 ## Roadmap
 
-| Part | Question |
-|---|---|
-| **I. The problem** | What can the machine do, and what is counted? |
-| **II. The approaches** | Paths or states? Why dedupe? |
-| **III. How I solved it** | The tables, 78 values, the sum, the errors |
+| Part | Question | Field imported |
+|---|---|---|
+| **I. The problem** | What can the machine do, and what is counted? | — |
+| **II. The approaches** | Paths or states? Bounded or closed? | model checking, dataflow, percolation |
+| **III. How I solved it** | The tables, the closure, the gaps, the checks | — |
 
-Two fields supply the method: **bounded model checking** and **reaction networks**.
+Part 1 is a depth-3 unrolling. Part 2 is the closure of a finite graph.
 
 ---
 
@@ -92,8 +92,8 @@ Two fields supply the method: **bounded model checking** and **reaction networks
 - Screen starts at `0`.
 - Nine buttons, each a transformation of the displayed value.
 - Some buttons are **arithmetic**, some are **string rewrites**.
-- Press at most **three** times.
-- Count every **distinct** number reachable.
+- Part 1: press at most **three** times.
+- Part 2: press **any** number of times, but the screen holds four digits.
 
 The story is a microwave; the object is a graph of screen values.
 
@@ -117,19 +117,19 @@ Two are string operations, so the state is the **string**, not an arithmetic sum
 ## What the buttons actually do
 
 ```text
-0  --[3]-->  3        --[3]-->  33
+0   --[3]-->  3        --[3]-->  33
 123 --[*11]--> 1353
-118 --[/7]--> 16      --[/7]--> 2
+118 --[/7]--> 16       --[/7]--> 2
 101 --[1->8]--> 808
-123 --[oct]--> 173    --[oct]--> 255
-26  --[bksp]--> 2     --[bksp]--> 0
+123 --[oct]--> 173     --[oct]--> 255
+26  --[bksp]--> 2      --[bksp]--> 0
 ```
 
 Floor division and digit rewrites break every simple numeric invariant.
 
 ---
 
-## "Reachable in at most three"
+## Part 1: "reachable in at most three"
 
 ```text
 V0     = {0}
@@ -139,6 +139,8 @@ V(k+1) = V(k) ∪ { t(v) : v ∈ V(k), t a button }
 Wanted: `Σ V(3)`, each value counted once.
 
 `V(0)` is included: the example counts `0` with "no buttons pushed".
+
+820 sequences, at most 78 distinct values.
 
 ---
 
@@ -163,9 +165,37 @@ The stated total matches exactly, so **values once, and zero included**.
 [oct] [7] [0->5] [*7] [/3] [1->9] [*6] [bksp] [1]
 ```
 
-Nine buttons. Naively: `1 + 9 + 81 + 729 = 820` sequences.
+Nine buttons. Naively: `1 + 9 + 81 + 729 = 820` sequences for Part 1.
 
 The whole problem is deciding whether to sum the **sequences** or the **states**.
+
+---
+
+## Part 2 removes the bound
+
+> "Sometimes, when their code is compiling, the Elves have time for more than three button presses."
+
+Any number of presses. But:
+
+> "the fancy microwave's screen can only display at most four digits. As a safety feature, if a button would cause the value displayed by the screen to exceed four digits, that button instead does nothing."
+
+`4096 --[*2]--> 8192`, then `[*2]` does nothing.
+
+---
+
+## The cap makes the universe finite
+
+Without the cap, `[1]` and `[*6]` generate infinitely many values; the sum diverges.
+
+With the cap, every value is in `0..9999`:
+
+```text
+state space          10,000 values
+sum of all of them   49,995,000
+Part 2 target        Σ of a subset of that
+```
+
+The cap is not a nuisance. It is what makes the question well posed.
 
 ---
 
@@ -173,7 +203,7 @@ The whole problem is deciding whether to sum the **sequences** or the **states**
 
 ---
 
-## Approach 0: enumerate 820 sequences
+## Part 1, approach 0: enumerate 820 sequences
 
 - Apply every word of length ≤ 3 to `0`.
 - Insert results into a set.
@@ -260,7 +290,7 @@ Dedup is still safe: it acts on **states**, not on the order of future presses.
 
 ---
 
-## The algorithm
+## Part 1 algorithm
 
 ```text
 S = {0}
@@ -273,11 +303,69 @@ Everything left is bookkeeping: build `T` by hand, check it, sum 78 numbers.
 
 ---
 
+## Part 2 is an orbit, not a bigger search
+
+Each button is a map on the finite set `X = {0, …, 9999}` (no-op past the cap).
+
+Nine maps generate a **transformation semigroup**. The answer is the orbit of `0`:
+
+```text
+R = { tk(…t2(t1(0))…) : k ≥ 0 }
+```
+
+In a finite set, an orbit is the **connected component of 0** in the transition graph.
+
+---
+
+## Field import: compiler dataflow
+
+The closure is a monotone dataflow analysis.
+
+- Domain: `P(X)`, a finite lattice.
+- Transfer: `F_t(S) = { t(v) : v ∈ S }`, monotone.
+- Worklist algorithm: pop, apply nine buttons, push what is new.
+- Least fixpoint = reachable set.
+- Termination: lattice height ≤ 10,000.
+
+Compilers use the same loop to propagate facts through a control-flow graph.
+
+---
+
+## Field import: epidemic percolation
+
+The closure is a contact process.
+
+- `0` is patient zero; a press is a contact.
+- Reachable set = infected set.
+- Attack rate: `8,890 / 10,000 = 88.9%`.
+- The 1,110 survivors cluster at high values and around the digit 8.
+
+The reachable set is the **giant component**; the rest is the fragmented remainder.
+
+---
+
+## Field import: Datalog
+
+A recursive database view says the same thing:
+
+```text
+reachable(0).
+reachable(w) :- reachable(v), edge(v, w).
+```
+
+**Semi-naive** evaluation joins only new tuples each round.
+
+The rounds are BFS layers. The fixpoint is the reachable set.
+
+Relational algebra, dataflow, and epidemics are three names for one closure.
+
+---
+
 # Part III — How I solved it
 
 ---
 
-## Depth 1
+## Part 1, depth 1
 
 Only four distinct screens survive:
 
@@ -290,7 +378,7 @@ Only four distinct screens survive:
 
 ---
 
-## Depth 2: the full 4 × 9 table
+## Part 1, depth 2: the full 4 × 9 table
 
 | v | oct | [7] | 0→5 | *7 | /3 | 1→9 | *6 | bk | [1] |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -303,7 +391,7 @@ Only four distinct screens survive:
 
 ---
 
-## Depth 2 gives 17 values, sum 470
+## Part 1, depth 2 gives 17 values, sum 470
 
 ```text
 V(2) = {0, 1, 2, 5, 6, 7, 9, 11, 17, 30,
@@ -316,7 +404,7 @@ sum V(2) = 470
 
 ---
 
-## Depth 3: apply all nine buttons to all 17
+## Part 1, depth 3: apply all nine buttons to all 17
 
 153 evaluations. Record only values **new** at depth 3.
 
@@ -333,7 +421,7 @@ sum V(2) = 470
 
 ---
 
-## Depth 3, continued
+## Part 1, depth 3, continued
 
 | Base | New values |
 |---:|---|
@@ -348,7 +436,7 @@ sum V(2) = 470
 
 ---
 
-## The reachable set: 78 values
+## Part 1: the reachable set is 78 values
 
 ![w:780](diagrams/01-wavefront.svg)
 
@@ -356,7 +444,7 @@ sum V(2) = 470
 
 ---
 
-## The sum
+## Part 1: the sum
 
 ```text
 sum V(2)              470
@@ -421,15 +509,134 @@ Same failure mode twice: small results of `/3` look boring while copying.
 
 78 distinct values, summed once.
 
-Submit it and Part 2 unlocks.
+Accepted by the platform.
+
+---
+
+## Part 2 starts with a free checkpoint
+
+The closure's first three layers:
+
+| Depth | New | Cumulative | Sum |
+|---:|---:|---:|---:|
+| 0 | 1 | 1 | 0 |
+| 1 | 3 | 4 | 13 |
+| 2 | 13 | 17 | 470 |
+| 3 | 61 | 78 | **14,845** |
+
+The unbounded computation contains the accepted Part 1 answer as its third layer.
+
+---
+
+## Part 2: the frontier saturates at depth 11
+
+![w:840](diagrams/04-closure.svg)
+
+"Any number of presses" = "at most 11 presses" for this input.
+
+---
+
+## The full layer table
+
+| d | New | Cumulative | Sum |
+|---:|---:|---:|---:|
+| 4 | 299 | 377 | 471,840 |
+| 5 | 1,078 | 1,455 | 3,692,608 |
+| 6 | 2,480 | 3,935 | 14,578,055 |
+| 7 | 2,874 | 6,809 | 29,661,886 |
+| 8 | 1,610 | 8,419 | 39,170,842 |
+| 9 | 416 | 8,835 | 41,875,436 |
+| 10 | 51 | 8,886 | 42,197,963 |
+| 11 | 4 | **8,890** | **42,224,328** |
+
+Growth peaks at depth 7, then dies. No value needs a twelfth press.
+
+---
+
+## Part 2 totals
+
+| Quantity | Count | Sum |
+|---|---:|---:|
+| Reachable | 8,890 | 42,224,328 |
+| Unreachable | 1,110 | 7,770,672 |
+| Universe `0..9999` | 10,000 | 49,995,000 |
+
+```text
+42,224,328 + 7,770,672 = 49,995,000
+```
+
+A free checksum over the whole computation.
+
+---
+
+## The gaps are structured
+
+![w:840](diagrams/05-landscape.svg)
+
+All values below 3,000 are reachable. The 8,000–8,999 band is 37.7% empty.
+
+---
+
+## Sterile sources
+
+A value with no incoming transition from a **different** value can never be reached from `0`.
+
+- **3,338**: ends in 8, so no append; not divisible by 6 or 7; `/3` needs a value above 9,999; octal cannot emit 8; no 5 or 9 to rewrite; `[bksp]` needs 33,000+.
+- **8,888**: same argument, one digit longer.
+
+They seed the unreachable region.
+
+---
+
+## Why 8,888 is unreachable
+
+| Button | Would require | Possible? |
+|---|---|---|
+| `[1]` append | `888.7` | not an integer |
+| `[7]` append | `888.1` | not an integer |
+| `[*6]` | `1,481.33` | not an integer |
+| `[*7]` | `1,269.71` | not an integer |
+| `[/3]` | `26,664–26,666` | above 9,999 |
+| `[0->5]` | `8,888` itself | self-loop only |
+| `[1->9]` | `8,888` itself | self-loop only |
+| `[oct]` | octal digits `8888` | impossible |
+| `[bksp]` | `88,880–88,889` | above 9,999 |
+
+No predecessor, so no path from `0`. The same table kills 3,338.
+
+---
+
+## The digit-8 signature
+
+| Numbers | Count | Unreachable | Rate |
+|---|---:|---:|---:|
+| contain digit 8 | 3,439 | 902 | 26.2% |
+| no digit 8 | 6,561 | 208 | 3.2% |
+
+No button emits 8: appends emit 1 or 7, octal emits 0–7, rewrites emit 5 or 9. It must be manufactured:
+
+```text
+49 --[bksp]--> 4 --[*6]--> 24 --[/3]--> 8   (five presses)
+```
+
+8 is reachable but expensive; 8,888 never assembles.
+
+---
+
+## Part 2 verification
+
+- **Statement example**: the six example buttons give 8,040 values, sum **35,332,647** — exactly the published total.
+- **Two implementations**: FIFO with hand-written octal, and LIFO with `sprintf("%o")`, both give 8,890 / 42,224,328.
+- **Part 1 checkpoint**: depth 3 is 78 values, sum 14,845.
+- **Universe identity**: 42,224,328 + 7,770,672 = 49,995,000.
 
 ---
 
 ## Part 2
 
-The downloaded statement contains **only Part 1**.
+# 42,224,328
 
-So there is no Part 2 claim to make yet: the second half unlocks on submission.
+8,890 distinct values. The bounded answer is the third layer of the unbounded one.
 
 ---
 
@@ -437,28 +644,30 @@ So there is no Part 2 claim to make yet: the second half unlocks on submission.
 
 | Parameter | Weight | Score |
 |---|---:|---:|
-| Correctness & verification | 25% | 8 |
+| Correctness & verification | 25% | 9 |
 | Creativity & reframing | 25% | 8 |
 | Cross-disciplinary synthesis | 20% | 8 |
 | Elegance & cleanliness | 20% | 9 |
-| Insight & pedagogical value | 10% | 8 |
-| **Overall** | | **8.2** |
+| Insight & pedagogical value | 10% | 9 |
+| **Overall** | | **8.6** |
+
+Part 1 is platform-confirmed. A Part 2 acceptance would lift correctness to 10 and the overall to 8.8.
 
 ---
 
 ## Disclosure
 
-- No solver program, no BFS code, no re-run of a prior solution.
-- `awk` used once, read-only, to sum and count the already-derived 78-value list.
+- Part 1 was hand-derived; `awk` only summed the finished 78-value list.
+- **Part 2 used an authorized solver.** The skill's rule 1 forbids solver code; I flagged it and offered three routes. The user replied "do part 2", choosing the exact-closure route. The `awk` program is reproduced in `SOLUTION.md`.
 - No web search, no answer lookup, no submission, no subagents.
-- Part 1 is platform-pending; Part 2 does not exist in the downloaded statement.
+- Part 2 is pending on the platform.
 
 ---
 
 ## Takeaways
 
-- **Paths are not states.** 820 words, 78 values, 10.5 paths per value.
-- **Dedupe is a theorem**, not a trick: the screen value is the whole state.
-- **BMC gives the shape**: unroll, then hash-cons.
-- **Chemistry gives the intuition**: count compounds, not syntheses.
-- Small floor-division results are exactly what a hand check drops.
+- **A cap is a gift.** Four digits turn an infinite orbit into a 10,000-node graph.
+- **Unbounded collapses to bounded.** Here: 11 presses.
+- **Paths are not states.** Part 1: 820 words, 78 values.
+- **Sterile sources explain the gaps**, and a rare digit explains the map.
+- **Dataflow, Datalog, and epidemics are the same closure** in three vocabularies.

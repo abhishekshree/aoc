@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380">
+  <rect width="900" height="380" fill="#0b1120"/>
+  <text x="70" y="30" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#e2e8f0" font-weight="600">Closure front — new values first reached at press d</text>
+  <line x1="70" y1="310" x2="860" y2="310" stroke="#334155" stroke-width="1.5"/>
+  <line x1="333.3" y1="58" x2="333.3" y2="310" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="340" y="50" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#fbbf24">Part 1: 78 values · 14,845</text>
+
+  <rect x="81.9" y="305.3" width="42" height="4.7" rx="2" fill="#38bdf8"/>
+  <rect x="147.7" y="301.9" width="42" height="8.1" rx="2" fill="#38bdf8"/>
+  <rect x="213.6" y="293.2" width="42" height="16.8" rx="2" fill="#38bdf8"/>
+  <rect x="279.4" y="273.6" width="42" height="36.4" rx="2" fill="#38bdf8"/>
+  <rect x="345.3" y="229.4" width="42" height="80.6" rx="2" fill="#38bdf8"/>
+  <rect x="411.1" y="156.9" width="42" height="153.1" rx="2" fill="#38bdf8"/>
+  <rect x="476.9" y="77.8" width="42" height="232.2" rx="2" fill="#38bdf8"/>
+  <rect x="542.7" y="60" width="42" height="250" rx="2" fill="#7dd3fc"/>
+  <rect x="608.6" y="122.9" width="42" height="187.1" rx="2" fill="#38bdf8"/>
+  <rect x="674.4" y="214.9" width="42" height="95.1" rx="2" fill="#38bdf8"/>
+  <rect x="740.2" y="276.7" width="42" height="33.3" rx="2" fill="#38bdf8"/>
+  <rect x="806.1" y="300.7" width="42" height="9.3" rx="2" fill="#38bdf8"/>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#e2e8f0" text-anchor="middle">
+    <text x="102.9" y="299.3">1</text>
+    <text x="168.7" y="295.9">3</text>
+    <text x="234.6" y="287.2">13</text>
+    <text x="300.4" y="267.6">61</text>
+    <text x="366.3" y="223.4">299</text>
+    <text x="432.1" y="150.9">1,078</text>
+    <text x="497.9" y="71.8">2,480</text>
+    <text x="563.7" y="54">2,874</text>
+    <text x="629.6" y="116.9">1,610</text>
+    <text x="695.4" y="208.9">416</text>
+    <text x="761.2" y="270.7">51</text>
+    <text x="827.1" y="294.7">4</text>
+  </g>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">
+    <text x="102.9" y="330">0</text>
+    <text x="168.7" y="330">1</text>
+    <text x="234.6" y="330">2</text>
+    <text x="300.4" y="330">3</text>
+    <text x="366.3" y="330">4</text>
+    <text x="432.1" y="330">5</text>
+    <text x="497.9" y="330">6</text>
+    <text x="563.7" y="330">7</text>
+    <text x="629.6" y="330">8</text>
+    <text x="695.4" y="330">9</text>
+    <text x="761.2" y="330">10</text>
+    <text x="827.1" y="330">11</text>
+    <text x="465" y="352">press count d</text>
+  </g>
+
+  <text x="70" y="370" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">bar height ∝ √count · d = 0 is the start value 0 · cumulative 8,890 by d = 11 · no value needs a 12th press</text>
+</svg>

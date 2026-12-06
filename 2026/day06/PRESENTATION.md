@@ -56,11 +56,11 @@ style: |
 **Find the light exactly in the middle of a scrambled square grid**
 
 ```text
-Part 1   middle light   ???  ->  pending submission
-Part 2   not unlocked until Part 1 is answered
+Part 1   middle light        700   confirmed
+Part 2   light 2026 coords   34,50  pending submission
 ```
 
-A 41×41 lattice hidden inside 1,565 lines of one-directional wires.
+A 41×41 lattice hidden inside 1,565 lines of one-directional wires, then oriented from three landmark lights.
 
 ---
 
@@ -71,6 +71,7 @@ A 41×41 lattice hidden inside 1,565 lines of one-directional wires.
 | **I. The problem** | What is the manual, and what is "middle"? | — |
 | **II. The approach** | How to find a centre without drawing the grid | graph metric, trilateration |
 | **III. How I solved it** | Corners, eccentricities, coordinates, checks | — |
+| **IV. Part 2** | Orient the grid from three landmark lights | `D₄` registration |
 
 The answer is a single light ID. Getting it is a 1-centre problem.
 
@@ -288,7 +289,7 @@ centre 700  -> (20,20)
 
 # The middle light is 700
 
-Pending submission for Part 1.
+Confirmed on the platform: `Your puzzle answer was 700.`
 
 ---
 
@@ -336,13 +337,123 @@ Three independent certificates: unique radius, bijection, shell sum.
 
 ---
 
+# Part IV — Part 2: orientation
+
+---
+
+## Part 2 asks for a pose, not a shape
+
+Part 1 found coordinates only up to rotation, reflection, and translation.
+
+Part 2 pins the pose with three landmarks:
+
+```text
+light 1  ->  (47,30)
+light 2  ->  (29,59)
+light 3  ->  (56,35)
+```
+
+Three non-collinear points fix a rigid motion — if the triangles are congruent.
+
+---
+
+## The anchor triangle in grid coordinates
+
+| Light | Grid `(r,c)` | Target `(x,y)` |
+|---:|---|---|
+| 1 | `(36,13)` | `(47,30)` |
+| 2 | `(7,31)` | `(29,59)` |
+| 3 | `(31,4)` | `(56,35)` |
+| 2026 | `(16,26)` | **?** |
+
+Relative to light 1:
+
+```text
+grid   u = (-29, 18)    v = (-5, -9)
+target U = (-18, 29)    V = ( 9,  5)
+```
+
+---
+
+## Congruence before search
+
+| Invariant | Grid | Target |
+|---|---:|---:|
+| `u·u` | 1,165 | 1,165 |
+| `v·v` | 106 | 106 |
+| `u·v` | −17 | −17 |
+
+All three match → congruent, **scale 1**. No stretching.
+
+The anchors are non-collinear: `det(u,v) = 351 ≠ 0`, so at most one rigid motion fits.
+
+---
+
+## Eight symmetries, one survivor
+
+A unit-scale square-lattice isometry is a signed permutation of the axes — the eight elements of `D₄` — plus a translation.
+
+```text
+(x,y) -> (x,y)     x
+(x,y) -> (-y,x)    x
+(x,y) -> (-x,-y)   x
+(x,y) -> (y,-x)    x
+(x,y) -> (x,-y)    x
+(x,y) -> (-x,y)    x
+(x,y) -> (y,x)     x
+(x,y) -> (-y,-x)   MATCH
+```
+
+The winner is a **reflection** across `y = -x` (`det = −1`). Flipping is allowed.
+
+---
+
+## Apply the transform to light 2026
+
+```text
+target(r,c) = (47,30) + M(r − 36, c − 13)
+M(x,y)      = (-y, -x)
+```
+
+```text
+2026 at (16,26)
+relative      (-20, 13)
+M             (-13, 20)
+target        (34, 50)
+```
+
+# Part 2 answer: 34,50
+
+Pending platform confirmation.
+
+---
+
+## Verification
+
+- **Exact fit:** one symmetry sends 1, 2, 3 onto all three required points.
+- **Unique:** exactly one of eight passes; non-collinear anchors forbid a second.
+- **Isometry:** pairwise `L₁` distances `47`, `14`, `51` agree on both sides.
+- **Example replay:** the same method reproduces the worked example's light `7 → (12,22)`.
+
+Four checks, no free parameters.
+
+---
+
+## Cross-disciplinary: landmark registration
+
+- **Computer vision / geodesy / crystallography.** Three correspondences fix a rigid motion; test congruence first, then solve exactly.
+- **Chirality.** The answer is a reflection, not a rotation — same distances, opposite handedness, like enantiomers.
+- **Group action.** Part 1 picks an orbit representative under `D₄ ⋉ translations`; Part 2 selects the group element. Shape, then pose.
+
+---
+
 ## Honesty and disclosure
 
 - **User-authorized solver.** A graph search is unavoidable here. I flagged the skill's no-solver rule; the user chose **"Authorize disclosed awk BFS"**.
-- The BFS and trilateration ran in `awk` on the local `input.txt`; scripts are in `SOLUTION.md`.
+- Two `awk` passes ran on the local `input.txt`: BFS/trilateration for Part 1, eight-symmetry registration for Part 2. Scripts are in `SOLUTION.md`.
 - Structural counts came from permitted read-only measurement.
 - No web search, no answer lookup, no submission. **You** submit.
-- **Part 2 is not unlocked yet**; it follows after Part 1 is confirmed.
+- Part 1 confirmed as **700**; Part 2 **34,50** pending.
 
 ---
 
@@ -357,7 +468,7 @@ Three independent certificates: unique radius, bijection, shell sum.
 | Insight & pedagogical value | 10% | 9 |
 | **Overall** | | **8.6** |
 
-Correctness becomes 10 once the platform confirms 700.
+Correctness is 10 once Part 2 is confirmed; Part 1 already is.
 
 ---
 
@@ -368,5 +479,6 @@ Correctness becomes 10 once the platform confirms 700.
 - **Corners give eccentricity.** No full embedding needed to find a centre.
 - **Trilateration gives a certificate.** Every light lands on a unique integer cell.
 - **Symmetric shells are a fingerprint.** The distance profile from the centre is unmistakable.
+- **Three landmarks fix the pose.** Test congruence, then try the eight symmetries; the reflection is the answer.
 
-**Part 1 answer: 700. Part 2 awaits the unlock.**
+**Part 1: 700 (confirmed). Part 2: 34,50 (pending).**

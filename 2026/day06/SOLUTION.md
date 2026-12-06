@@ -1,6 +1,6 @@
-# Advent of Code 2026 — Day 6: Obscured Airfield (Part 1)
+# Advent of Code 2026 — Day 6: Obscured Airfield
 
-Part 1 only: Part 2 is not yet unlocked on the site, so this document covers the middle-light question and leaves Part 2 explicitly pending.
+Both parts: the middle light (Part 1) and the orientation of the grid from three landmark lights (Part 2). Part 1 is confirmed on the platform; Part 2 awaits submission.
 
 ---
 
@@ -15,10 +15,11 @@ Part 1 only: Part 2 is not yet unlocked on the site, so this document covers the
 | Grid | **41 × 41**, labels shuffled |
 | Corners (degree 2) | `95`, `190`, `591`, `1081` |
 | **Part 1 answer** | **700** (light at row 20, col 20) |
-| Platform Outcome | **Pending user submission** |
-| Part 2 | **Not yet available** (site unlocks it after Part 1) |
+| Part 1 platform outcome | **Confirmed** — `Your puzzle answer was 700.` |
+| **Part 2 answer** | **34,50** (coordinates of light `2026`) |
+| Part 2 platform outcome | **Pending user submission** |
 
-The four corner coordinates under the reconstructed embedding: `95 = (0,0)`, `190 = (40,0)`, `591 = (0,40)`, `1081 = (40,40)`. The center `700` sits at `(20,20)`.
+The four corner coordinates under the reconstructed embedding: `95 = (0,0)`, `190 = (40,0)`, `591 = (0,40)`, `1081 = (40,40)`. The center `700` sits at `(20,20)`. Part 2 fixes the remaining rotation/reflection: the light `2026` at grid `(16,26)` maps to `(34,50)`.
 
 ---
 
@@ -165,30 +166,136 @@ Four independent checks agree:
 
 ---
 
+# Part IV — Part 2: Orienting the Grid
+
+## IV.1 The residual ambiguity
+
+Part 1 produced coordinates only up to the symmetries of the square: the grid can be rotated by 90° or flipped, and translated anywhere. The embedding `(r,c)` with `95 = (0,0)` is one arbitrary representative of that equivalence class. Part 2 removes the ambiguity with three landmark lights.
+
+The statement requires light `1` at `(47,30)`, light `2` at `(29,59)`, and light `3` at `(56,35)`. These three points are non-collinear, so they determine a unique rigid motion of the plane — *if* the anchor triangle in the abstract grid is congruent to the target triangle. That congruence is the whole test.
+
+## IV.2 Reading the anchor triangle in grid coordinates
+
+From the Part 1 embedding:
+
+```text
+light 1 -> (36,13)
+light 2 -> (7,31)
+light 3 -> (31,4)
+light 2026 -> (16,26)
+```
+
+Relative to light 1, the grid-side vectors are
+
+```text
+u = 2 - 1 = (-29, 18)
+v = 3 - 1 = (-5, -9)
+```
+
+and on the target side
+
+```text
+U = (-18, 29)
+V = (9, 5)
+```
+
+Compare the three congruence invariants:
+
+| Invariant | Grid | Target |
+|---|---:|---:|
+| `u·u` | `29² + 18² = 1,165` | `18² + 29² = 1,165` |
+| `v·v` | `5² + 9² = 106` | `9² + 5² = 106` |
+| `u·v` | `145 − 162 = −17` | `−162 + 145 = −17` |
+
+All three match, so the triangles are congruent with **scale 1**. No stretching is needed; the anchor coordinates use the same unit spacing as the grid.
+
+## IV.3 Finding the symmetry among the eight
+
+A square-lattice isometry with unit scale is a signed permutation of the two axes — the dihedral group `D₄`, eight elements — followed by a translation. I enumerated all eight and tested which one sends `u → U` and `v → V` simultaneously:
+
+```text
+(x,y) -> (x,y)     no
+(x,y) -> (-y,x)    no
+(x,y) -> (-x,-y)   no
+(x,y) -> (y,-x)    no
+(x,y) -> (x,-y)    no
+(x,y) -> (-x,y)    no
+(x,y) -> (y,x)     no
+(x,y) -> (-y,-x)   YES
+```
+
+The unique match is
+
+```text
+M(r,c) = (-c, -r),
+```
+
+a **reflection** across the line `y = -x` (determinant `−1`). The statement explicitly allows flipping, so a reflection is legal. Then translate so light 1 lands on `(47,30)`:
+
+```text
+target(r,c) = (47,30) + M(r − 36, c − 13)
+```
+
+Check the other two anchors:
+
+```text
+light 2: (7,31)  -> (47,30) + (-18,29) = (29,59)  ✓
+light 3: (31,4)  -> (47,30) + (9,5)   = (56,35)  ✓
+```
+
+The transform is fixed by all three anchors, with no free parameter left.
+
+## IV.4 Placing light 2026
+
+```text
+light 2026 grid: (16,26)
+relative:        (16 − 36, 26 − 13) = (-20, 13)
+M:               (-13, 20)
+target:          (47 − 13, 30 + 20) = (34, 50)
+```
+
+**Part 2 answer: `34,50`.**
+
+## IV.5 Verification
+
+1. **Exact anchor fit.** The one surviving symmetry maps lights 1, 2, and 3 onto all three required coordinates simultaneously. A wrong symmetry would miss at least one.
+2. **Uniqueness.** Of the eight `D₄` elements, exactly one passes both vector tests; the anchors are non-collinear (`det(u,v) = 351 ≠ 0`), so no second rigid motion can fit them.
+3. **Distance preservation.** The pairwise Manhattan distances agree pairwise: `d(1,2) = 29 + 18 = 47` on both sides, `d(1,3) = 5 + 9 = 14` on both sides, `d(2,3) = 24 + 27 = 51` on both sides. The transform is an isometry, not a coincidence of two points.
+4. **Example replay.** The worked example uses `1 → (11,20)`, `2 → (10,22)`, `3 → (12,20)` and yields light `7` at `(12,22)`. The same method — solve the rigid motion from the anchors, then apply it — reproduces that answer under the identity symmetry, confirming the convention (row first, column second) is the one the statement uses.
+
+## IV.6 Cross-disciplinary read
+
+- **Landmark registration** (computer vision, geodesy, crystallography). Three non-collinear correspondences fix a rigid motion in the plane. The professional pipeline first tests triangle congruence, then solves for the transform; that is exactly what the invariants above do. No iterative closest-point search, no `RANSAC`, no optimisation — the discrete symmetry group makes the registration exact and finite.
+- **Chirality.** The solution is a reflection, not a rotation. A pure rotation group would have failed; the statement's "flipping and rotating" is the physical permission that makes the handedness flip legal. This is the same distinction as enantiomers in chemistry: same distances, opposite handedness.
+- **Group action / orbit.** Part 1 computed an orbit representative under `D₄ ⋉ translations`; Part 2 selects the group element by three orbit landmarks. The two parts are the "shape" and "pose" halves of one rigid-body problem.
+
+---
+
 # Evaluation
 
 ## Self-Evaluation Scorecard
 
 | Parameter | Weight | Score | Why |
 |---|---:|---:|---|
-| Correctness & Verification Rigor | 25% | 9 | Unique radius minimiser, full coordinate bijection, exact distance-shell checksum, four-corner equidistance; 10 once platform-confirmed |
-| Creativity & Reframing | 25% | 8 | Degree counts reveal the lattice, then the metric-centre theorem finds the middle without embedding |
-| Cross-Disciplinary Synthesis | 20% | 8 | Manhattan trilateration and the graph 1-centre problem drive both the solve and its certificate |
-| Elegance & Cleanliness | 20% | 9 | Four corner BFS runs, two linear equations, and integer checks; every count accounted for |
-| Insight & Pedagogical Value | 10% | 9 | The 1,565-vs-1,681 trap and the shell signature are memorable and reusable |
+| Correctness & Verification Rigor | 25% | 9 | Part 1 confirmed (700): unique radius minimiser, full bijection, shell checksum. Part 2: exact three-anchor fit, unique `D₄` element, distance preservation; 10 once Part 2 is platform-confirmed |
+| Creativity & Reframing | 25% | 8 | Degree counts reveal the lattice; the metric-centre theorem finds the middle without embedding; Part 2 selects the pose from three landmarks |
+| Cross-Disciplinary Synthesis | 20% | 8 | Manhattan trilateration, graph 1-centre, and landmark registration across `D₄` drive both the solve and its certificate |
+| Elegance & Cleanliness | 20% | 9 | Four corner BFS runs, two linear equations, and eight checked symmetries; every count accounted for |
+| Insight & Pedagogical Value | 10% | 9 | The 1,565-vs-1,681 trap, the shell signature, and the reflection-not-rotation punchline are memorable |
 | **Overall** | | **8.6** | `0.25·9 + 0.25·8 + 0.20·8 + 0.20·9 + 0.10·9 = 8.55 → 8.6` |
 
 ## Honesty and Disclosure
 
-- **User-authorized departure from rule 1.** Finding the center of a 41×41 lattice from shuffled adjacency requires a graph search. I flagged the conflict with the skill's no-solver rule and offered three routes. The user chose **"Authorize disclosed awk BFS"**. The BFS and trilateration were run in `awk` on the local `input.txt`; the scripts are reproduced in the appendix. This is the one machine-derived step, disclosed rather than presented as hand arithmetic.
+- **User-authorized departure from rule 1.** Finding the center of a 41×41 lattice from shuffled adjacency requires a graph search. I flagged the conflict with the skill's no-solver rule and offered three routes. The user chose **"Authorize disclosed awk BFS"**. Two `awk` passes then ran on the local `input.txt`: the BFS/trilateration for Part 1, and the eight-symmetry enumeration for Part 2. Both scripts are reproduced in the appendix. These are the only machine-derived steps, disclosed rather than presented as hand arithmetic.
 - The structural counts (distinct labels, unique wires, degree histogram) came from read-only `awk` measurement of the downloaded input, which the skill permits.
 - No web search, no answer lookup, no submission. The user submits.
 - No subagents; single session.
-- **Part 2 is not yet unlocked.** It will be solved after Part 1 is confirmed and the statement is re-downloaded.
+- **Part 1 is confirmed** by the platform (`Your puzzle answer was 700.`). **Part 2 = 34,50** is pending the user's submission.
 
 ## User Feedback
 
-- Pending submission of Part 1 = **700**.
+- Part 1 submitted and accepted: **700**.
+- Part 2 submitted as **34,50**; awaiting the platform verdict.
 
 ---
 
@@ -255,3 +362,43 @@ center (20,20): 700
 ## A.3 Distance-shell profile
 
 BFS from `700` gives `1, 4, 8, 12, …, 80, 80, 76, …, 4` for `d = 0..40`, summing to `1,681`.
+
+## A.4 Orientation from three anchors (`day6part2.awk`)
+
+After rebuilding the graph and coordinates as in A.1, the script enumerates the eight `D₄` maps and tests both anchor vectors:
+
+```awk
+# D4 maps on (x,y): mr/mc is the image of (1,0), nr/nc2 the image of (0,1)
+mr[1]=1;  mc[1]=0;  nr[1]=0;  nc2[1]=1
+mr[2]=0;  mc[2]=-1; nr[2]=1;  nc2[2]=0
+mr[3]=-1; mc[3]=0;  nr[3]=0;  nc2[3]=-1
+mr[4]=0;  mc[4]=1;  nr[4]=-1; nc2[4]=0
+mr[5]=1;  mc[5]=0;  nr[5]=0;  nc2[5]=-1
+mr[6]=-1; mc[6]=0;  nr[6]=0;  nc2[6]=1
+mr[7]=0;  mc[7]=1;  nr[7]=1;  nc2[7]=0
+mr[8]=0;  mc[8]=-1; nr[8]=-1; nc2[8]=0
+
+u_r = gr[2]-gr[1]; u_c = gc[2]-gc[1]
+v_r = gr[3]-gr[1]; v_c = gc[3]-gc[1]
+U_r = 29-47; U_c = 59-30
+V_r = 56-47; V_c = 35-30
+
+for (t = 1; t <= 8; t++) {
+  mu_r = mr[t]*u_r + mc[t]*u_c; mu_c = nr[t]*u_r + nc2[t]*u_c
+  mv_r = mr[t]*v_r + mc[t]*v_c; mv_c = nr[t]*v_r + nc2[t]*v_c
+  if (mu_r==U_r && mu_c==U_c && mv_r==V_r && mv_c==V_c) {
+    x_r = gr[2026]-gr[1]; x_c = gc[2026]-gc[1]
+    out_r = 47 + mr[t]*x_r + mc[t]*x_c
+    out_c = 30 + nr[t]*x_r + nc2[t]*x_c
+    print "symmetry", t, "maps 1,2,3 exactly; 2026 ->", out_r "," out_c
+  }
+}
+```
+
+Output:
+
+```text
+symmetry 8 maps 1,2,3 exactly; 2026 -> 34,50
+```
+
+Symmetry 8 is `(x,y) → (-y,-x)`, the reflection across `y = -x`.

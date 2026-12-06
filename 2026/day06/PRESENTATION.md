@@ -57,7 +57,7 @@ style: |
 
 ```text
 Part 1   middle light        700   confirmed
-Part 2   light 2026 coords   34,50  pending submission
+Part 2   light 2026 coords   34,50  confirmed
 ```
 
 A 41×41 lattice hidden inside 1,565 lines of one-directional wires, then oriented from three landmark lights.
@@ -424,7 +424,7 @@ target        (34, 50)
 
 # Part 2 answer: 34,50
 
-Pending platform confirmation.
+Confirmed on the platform.
 
 ---
 
@@ -453,7 +453,7 @@ Four checks, no free parameters.
 - Two `awk` passes ran on the local `input.txt`: BFS/trilateration for Part 1, eight-symmetry registration for Part 2. Scripts are in `SOLUTION.md`.
 - Structural counts came from permitted read-only measurement.
 - No web search, no answer lookup, no submission. **You** submit.
-- Part 1 confirmed as **700**; Part 2 **34,50** pending.
+- Part 1 confirmed as **700**; Part 2 confirmed as **34,50**.
 
 ---
 
@@ -461,14 +461,14 @@ Four checks, no free parameters.
 
 | Parameter | Weight | Score |
 |---|---:|---:|
-| Correctness & verification | 25% | 9 |
+| Correctness & verification | 25% | 10 |
 | Creativity & reframing | 25% | 8 |
 | Cross-disciplinary synthesis | 20% | 8 |
 | Elegance & cleanliness | 20% | 9 |
 | Insight & pedagogical value | 10% | 9 |
-| **Overall** | | **8.6** |
+| **Overall** | | **8.8** |
 
-Correctness is 10 once Part 2 is confirmed; Part 1 already is.
+Both answers confirmed on the platform.
 
 ---
 
@@ -481,4 +481,4 @@ Correctness is 10 once Part 2 is confirmed; Part 1 already is.
 - **Symmetric shells are a fingerprint.** The distance profile from the centre is unmistakable.
 - **Three landmarks fix the pose.** Test congruence, then try the eight symmetries; the reflection is the answer.
 
-**Part 1: 700 (confirmed). Part 2: 34,50 (pending).**
+**Part 1: 700 (confirmed). Part 2: 34,50 (confirmed).**

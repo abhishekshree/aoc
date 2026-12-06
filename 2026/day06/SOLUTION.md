@@ -1,6 +1,6 @@
 # Advent of Code 2026 — Day 6: Obscured Airfield
 
-Both parts: the middle light (Part 1) and the orientation of the grid from three landmark lights (Part 2). Part 1 is confirmed on the platform; Part 2 awaits submission.
+Both parts: the middle light (Part 1) and the orientation of the grid from three landmark lights (Part 2). Both answers are confirmed on the platform.
 
 ---
 
@@ -17,7 +17,7 @@ Both parts: the middle light (Part 1) and the orientation of the grid from three
 | **Part 1 answer** | **700** (light at row 20, col 20) |
 | Part 1 platform outcome | **Confirmed** — `Your puzzle answer was 700.` |
 | **Part 2 answer** | **34,50** (coordinates of light `2026`) |
-| Part 2 platform outcome | **Pending user submission** |
+| Part 2 platform outcome | **Confirmed** — `Your puzzle answer was 34,50.` |
 
 The four corner coordinates under the reconstructed embedding: `95 = (0,0)`, `190 = (40,0)`, `591 = (0,40)`, `1081 = (40,40)`. The center `700` sits at `(20,20)`. Part 2 fixes the remaining rotation/reflection: the light `2026` at grid `(16,26)` maps to `(34,50)`.
 
@@ -277,12 +277,12 @@ target:          (47 − 13, 30 + 20) = (34, 50)
 
 | Parameter | Weight | Score | Why |
 |---|---:|---:|---|
-| Correctness & Verification Rigor | 25% | 9 | Part 1 confirmed (700): unique radius minimiser, full bijection, shell checksum. Part 2: exact three-anchor fit, unique `D₄` element, distance preservation; 10 once Part 2 is platform-confirmed |
+| Correctness & Verification Rigor | 25% | 10 | Both answers confirmed on AoC. Part 1: unique radius minimiser, full bijection, shell checksum. Part 2: exact three-anchor fit, unique `D₄` element, distance preservation |
 | Creativity & Reframing | 25% | 8 | Degree counts reveal the lattice; the metric-centre theorem finds the middle without embedding; Part 2 selects the pose from three landmarks |
 | Cross-Disciplinary Synthesis | 20% | 8 | Manhattan trilateration, graph 1-centre, and landmark registration across `D₄` drive both the solve and its certificate |
 | Elegance & Cleanliness | 20% | 9 | Four corner BFS runs, two linear equations, and eight checked symmetries; every count accounted for |
 | Insight & Pedagogical Value | 10% | 9 | The 1,565-vs-1,681 trap, the shell signature, and the reflection-not-rotation punchline are memorable |
-| **Overall** | | **8.6** | `0.25·9 + 0.25·8 + 0.20·8 + 0.20·9 + 0.10·9 = 8.55 → 8.6` |
+| **Overall** | | **8.8** | `0.25·10 + 0.25·8 + 0.20·8 + 0.20·9 + 0.10·9 = 2.50 + 2.00 + 1.60 + 1.80 + 0.90 = 8.80` |
 
 ## Honesty and Disclosure
 
@@ -290,12 +290,12 @@ target:          (47 − 13, 30 + 20) = (34, 50)
 - The structural counts (distinct labels, unique wires, degree histogram) came from read-only `awk` measurement of the downloaded input, which the skill permits.
 - No web search, no answer lookup, no submission. The user submits.
 - No subagents; single session.
-- **Part 1 is confirmed** by the platform (`Your puzzle answer was 700.`). **Part 2 = 34,50** is pending the user's submission.
+- **Both answers are confirmed** by the platform: `Your puzzle answer was 700.` and `Your puzzle answer was 34,50.`
 
 ## User Feedback
 
 - Part 1 submitted and accepted: **700**.
-- Part 2 submitted as **34,50**; awaiting the platform verdict.
+- Part 2 submitted and accepted: **34,50**.
 
 ---
 
